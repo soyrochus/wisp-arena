@@ -1488,6 +1488,18 @@ R1 accepts:
 
 R1 MUST NOT execute JavaScript, HTML, Mermaid plug-ins, or provider-supplied native code.
 
+### 17.10 Theming and visual style
+
+Theming is implemented centrally in `theme.rs` in the UI crate by configuring `egui` `Style` and `Visuals`. Widgets MUST NOT hard-code colours that bypass the central theme.
+
+WISP defines two themes, light and dark, both derived from the built-in `egui` visuals with WISP-specific overrides.
+
+`WISP-TS-UI-003` — The UI MUST implement a light theme and a dark theme, selectable at runtime without restart.
+
+`WISP-TS-UI-004` — The theme switch MUST be rendered in the top panel (header). The selected theme persists through the settings described in section 19.
+
+`WISP-TS-UI-005` — The visual style SHOULD resemble Google's Material Design language: minimalist and sharp, with flat surfaces and restrained relief such as subtle elevation, shadows, and rounded corners. Pixel-perfect emulation of Material Design is NOT a goal, and no Material component library or web stack may be introduced for this purpose.
+
 ---
 
 ## 18. Session persistence

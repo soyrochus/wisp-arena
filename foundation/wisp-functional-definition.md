@@ -38,10 +38,10 @@ WISP may also inspect source code, but source code is treated as one resource ty
 ### 2.1 Meaning of “local”
 
 For WISP, **local** means that:
-
-- the desktop application runs on the user’s computer;
+computer;
 - the user explicitly selects the workspace to which WISP is granted access;
 - workspace access is mediated by the local application;
+- the desktop application runs on the user’s 
 - local tools are invoked through the local application;
 - approval decisions are made and enforced locally;
 - user preferences and WISP-owned session state are stored locally by default.
@@ -239,9 +239,12 @@ The header MUST make the following information and controls available without oc
 - creation or selection of sessions;
 - access to workspace actions;
 - toggles for the Resources and Activity panels;
+- a switch between light and dark appearance;
 - access to settings.
 
 `WISP-FR-UI-001` — The active workspace, session, provider, and provider status MUST be visible or directly accessible from the application header.
+
+`WISP-FR-UI-010` — A control to switch between light and dark appearance MUST be available directly in the header, without opening a settings dialog.
 
 ### 8.2 Resources panel
 
@@ -276,6 +279,16 @@ The Activity panel appears on the right.
 `WISP-QA-UI-001` — The user MUST be able to resize the application window without losing access to the composer, active interaction request, or panel controls.
 
 `WISP-QA-UI-002` — When horizontal space is limited, the side panels SHOULD collapse before the main interaction surface becomes unusable.
+
+### 8.6 Appearance and visual style
+
+WISP provides both a light and a dark appearance.
+
+`WISP-FR-UI-011` — WISP MUST implement a light appearance and a dark appearance.
+
+`WISP-FR-UI-012` — Switching between light and dark appearance MUST take effect immediately, without restarting the application.
+
+`WISP-QA-UI-003` — The visual style SHOULD resemble Google's Material Design language: minimalist and sharp, with restrained use of relief such as subtle elevation and shadows. Resemblance is the goal; pixel-perfect emulation of Material Design is explicitly NOT required.
 
 ---
 

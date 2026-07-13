@@ -2,6 +2,9 @@
 
 WISP is a lightweight native desktop workbench that gives non-programmers an interface to a local coding agent. It is built on the GitHub Copilot SDK/CLI, with a configurable provider backend and a mock provider for development and testing.
 
+![Mock-up of Wisp](./images/ui-mockup.png)
+> UI mock-up of Wisp
+
 This repository is an **arena**: the same application, defined once, implemented four times by four different coding agents. It serves two purposes:
 
 1. Produce a canonical implementation of WISP.
@@ -14,7 +17,7 @@ The [`foundation/`](foundation/) directory contains the two canonical documents.
 1. [`wisp-functional-definition.md`](foundation/wisp-functional-definition.md)
    Defines the product, users, functional behaviour, interaction model, scope, and acceptance expectations.
 
-2. [`technical-specification.md`](foundation/technical-specification.md)
+2. [`wisp-technical-specification.md`](foundation/wisp-technical-specification.md)
    Defines the Rust architecture, `egui` client, provider adapters, security boundaries, persistence, testing, and packaging requirements.
 
 The functional definition governs user-visible behaviour. The technical specification governs implementation structure. OpenSpec changes inside an implementation may refine implementation details but must not contradict either document.
@@ -47,7 +50,7 @@ wisp-arena/
 │
 ├── foundation/                        # canonical, read-only
 │   ├── wisp-functional-definition.md
-│   └── technical-specification.md
+│   └── wisp-technical-specification.md
 │
 ├── wisp-fable/                        # implemented by Claude Fable
 ├── wisp-codex/                        # implemented by OpenAI Codex
