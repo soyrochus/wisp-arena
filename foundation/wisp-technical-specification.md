@@ -1353,7 +1353,7 @@ pub struct WispViewModel {
     pub session: Option<SessionView>,
     pub provider: ProviderView,
     pub operation: Option<OperationView>,
-    pub pending_interactions: Vec<InteractionView>,
+    pub timeline: Vec<TimelineItemView>,
     pub activity: Vec<ActivityViewEntry>,
 }
 ```
@@ -1375,9 +1375,19 @@ The Resources panel is expanded by default.
 The Activity panel is collapsed by default.  
 The central panel receives remaining width.
 
+The central history is projected as one stable ordered sequence. `TimelineItemView`
+contains message, streaming, artefact, progress, interaction, approval, outcome,
+and error variants with operation correlation and ordering metadata. Renderers MUST
+iterate this sequence once; maintaining separate render passes for each item type
+is not permitted because it destroys conversational order.
+
 `WISP-TS-UI-001` — Approval and input artefacts MUST render in the central interaction history.
 
 `WISP-TS-UI-002` — The Activity panel MUST not be required to complete an ordinary operation.
+
+`WISP-TS-UI-006` — Resolved approvals and interactions MUST transition in place to inert outcome cards rather than disappearing from the timeline.
+
+`WISP-TS-UI-007` — The Resources projection MUST retain expanded-node state and expose a true incremental hierarchy; replacing the tree with single-directory Root/Up navigation is insufficient.
 
 ### 17.4 Responsive behaviour
 
@@ -1395,11 +1405,16 @@ The UI SHOULD define minimum practical widths but MUST remain resize-safe.
 The composer supports:
 
 - multiline text;
-- selected-resource chips;
+- selected-resource chips showing file name and workspace-relative parent path;
+- individual chip removal and an explicit clear-all action;
 - send;
 - cancel while active;
-- clear resource;
 - provider/model indicator.
+
+The composer is a visually bounded surface aligned with the leading mock-up. The
+context row remains visually distinct from the text-entry row. The primary Send
+action is trailing and visually dominant; Cancel is adjacent while an operation is
+active. Attachment or context affordances MUST NOT imply unrestricted local access.
 
 Keyboard defaults:
 
@@ -1444,6 +1459,11 @@ pub trait ArtefactRenderer {
 ```
 
 Renderers are compiled into the application in R1.
+
+Renderers SHOULD compose small domain artefacts into the richer native cards shown
+by the leading mock-up, including a progress/step summary, proposed-content summary,
+structured form, file-write proposal, and approval outcome. Composition remains
+provider-neutral and MUST NOT execute provider-supplied UI code.
 
 Supported artefacts:
 
@@ -1492,13 +1512,41 @@ R1 MUST NOT execute JavaScript, HTML, Mermaid plug-ins, or provider-supplied nat
 
 Theming is implemented centrally in `theme.rs` in the UI crate by configuring `egui` `Style` and `Visuals`. Widgets MUST NOT hard-code colours that bypass the central theme.
 
-WISP defines two themes, light and dark, both derived from the built-in `egui` visuals with WISP-specific overrides.
+WISP defines three appearance preferences:
 
-`WISP-TS-UI-003` — The UI MUST implement a light theme and a dark theme, selectable at runtime without restart.
+- `System`: follow the native operating-system preference when available;
+- `Light`: force the WISP light theme;
+- `Dark`: force the WISP dark theme.
 
-`WISP-TS-UI-004` — The theme switch MUST be rendered in the top panel (header). The selected theme persists through the settings described in section 19.
+All modes derive from WISP design tokens layered over built-in `egui` visuals. Tokens
+cover typography, spacing, icon sizes, borders, rounding, elevation, panel surfaces,
+focus, selection, success, warning, error, pending, and primary actions.
 
-`WISP-TS-UI-005` — The visual style SHOULD resemble Google's Material Design language: minimalist and sharp, with flat surfaces and restrained relief such as subtle elevation, shadows, and rounded corners. Pixel-perfect emulation of Material Design is NOT a goal, and no Material component library or web stack may be introduced for this purpose.
+`WISP-TS-UI-003` — The UI MUST implement System, Light, and Dark appearance modes, selectable at runtime without restart.
+
+`WISP-TS-UI-004` — Appearance MUST use one compact, stylish top-panel control that displays the effective or selected mode and opens a three-item System/Light/Dark choice. The selected mode persists through the settings described in section 19.
+
+`WISP-TS-UI-005` — The visual style MUST align recognizably with the leading UI mock-up: compact single-row top bar, hierarchical Resources surface, ordered central operation timeline, bounded composer, semantic Activity timeline, consistent native icons, and restrained card relief. Pixel-perfect reproduction is not required, and no Material component library or web stack may be introduced.
+
+### 17.11 Leading UI reference and component fidelity
+
+The [WISP UI mock-up](../images/ui-mockup.png) is normative for desktop information
+architecture, hierarchy, density, grouping, and action placement. Native platform
+chrome, font rasterization, exact dimensions, and responsive adaptations may differ.
+Safety, accessibility, and explicit capability restrictions take precedence when a
+literal mock-up detail conflicts with them.
+
+`WISP-TS-UI-008` — The top bar MUST avoid wrapping into a routine second row at the reference desktop size. Secondary workspace and session actions belong in menus or popovers rather than as a long run of text buttons.
+
+`WISP-TS-UI-009` — Provider status MUST use a human-readable label plus semantic icon or indicator; debug-formatted enum names MUST NOT appear in the ordinary header.
+
+`WISP-TS-UI-010` — Activity rows MUST render structured entry fields semantically. Raw JSON is restricted to an optional diagnostic expansion.
+
+`WISP-TS-UI-011` — The Markdown renderer MUST preserve visible list markers or numbering, emphasis, inline code, fenced code, links, headings, and basic tables required by the functional definition.
+
+`WISP-TS-UI-012` — The application SHOULD use the WISP brand mark in the content header in a form suitable for both effective palettes under System, Light, and Dark modes; the operating-system package icon alone is insufficient branding.
+
+`WISP-TS-UI-013` — Visual regression fixtures MUST exercise the leading desktop composition in System, Light, and Dark modes, plus narrow-width panel collapse and keyboard focus states.
 
 ---
 
@@ -1596,7 +1644,7 @@ Raw credentials MUST NOT be serialised into settings JSON.
 
 Settings include:
 
-- theme;
+- appearance preference (`system`, `light`, or `dark`);
 - last workspace;
 - recent workspaces;
 - panel state;

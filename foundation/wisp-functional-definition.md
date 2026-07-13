@@ -208,7 +208,13 @@ These use cases are illustrative. They do not constrain WISP to one business dom
 
 ## 8. Application shell and layout
 
-WISP uses a three-region desktop layout with a compact application header.
+WISP uses a three-region desktop layout with a compact application header. The
+[WISP UI mock-up](../images/ui-mockup.png) is the leading product reference for
+the workbench's information architecture, visual hierarchy, component grouping,
+density, spacing, and interaction placement. Implementations may adapt exact
+measurements to native rendering and platform conventions, but MUST preserve the
+mock-up's recognizable composition unless a safety, accessibility, or explicit
+functional requirement takes precedence.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
@@ -239,12 +245,12 @@ The header MUST make the following information and controls available without oc
 - creation or selection of sessions;
 - access to workspace actions;
 - toggles for the Resources and Activity panels;
-- a switch between light and dark appearance;
+- one compact appearance control offering System, Light, and Dark modes;
 - access to settings.
 
 `WISP-FR-UI-001` — The active workspace, session, provider, and provider status MUST be visible or directly accessible from the application header.
 
-`WISP-FR-UI-010` — A control to switch between light and dark appearance MUST be available directly in the header, without opening a settings dialog.
+`WISP-FR-UI-010` — One simple, visually restrained appearance control MUST be available directly in the header, without opening a settings dialog. It MUST offer System, Light, and Dark modes without presenting three persistent top-bar buttons.
 
 ### 8.2 Resources panel
 
@@ -262,6 +268,10 @@ The central area is the primary working surface.
 
 `WISP-FR-UI-005` — The main interaction surface MUST contain the chronological session history, agent responses, structured artefacts, interaction requests, and approval requests.
 
+`WISP-FR-UI-013` — Messages, streaming output, progress, structured artefacts, forms, approvals, errors, and resolved outcomes MUST appear in one ordered interaction timeline at the point where they occur. They MUST NOT be rendered as separate type-grouped batches.
+
+`WISP-FR-UI-014` — Resolved approvals and interaction requests MUST remain visible in session history as inert outcome cards, subject to the configured retention policy.
+
 `WISP-FR-UI-006` — The message composer MUST remain available at the bottom of the main interaction surface while the session history scrolls above it.
 
 ### 8.4 Activity panel
@@ -274,6 +284,8 @@ The Activity panel appears on the right.
 
 `WISP-FR-UI-009` — Actionable approval and input requests MUST NOT be placed only in the Activity panel.
 
+When expanded, Activity SHOULD follow the mock-up's compact semantic timeline: recognizable status icons, plain-language summaries, relevant targets, timestamps, progress or pending emphasis, and chronological grouping such as Today and Earlier. Raw enum names or unformatted JSON MUST remain secondary diagnostic detail.
+
 ### 8.5 Responsive resizing
 
 `WISP-QA-UI-001` — The user MUST be able to resize the application window without losing access to the composer, active interaction request, or panel controls.
@@ -282,13 +294,17 @@ The Activity panel appears on the right.
 
 ### 8.6 Appearance and visual style
 
-WISP provides both a light and a dark appearance.
+WISP provides System, Light, and Dark appearance modes.
 
-`WISP-FR-UI-011` — WISP MUST implement a light appearance and a dark appearance.
+`WISP-FR-UI-011` — WISP MUST implement System, Light, and Dark appearance modes. System follows the operating-system preference where the platform exposes one and falls back predictably when it does not.
 
-`WISP-FR-UI-012` — Switching between light and dark appearance MUST take effect immediately, without restarting the application.
+`WISP-FR-UI-012` — Switching appearance mode MUST take effect immediately, without restarting the application. System mode SHOULD respond to an operating-system appearance change during the session when the native integration reports it.
 
-`WISP-QA-UI-003` — The visual style SHOULD resemble Google's Material Design language: minimalist and sharp, with restrained use of relief such as subtle elevation and shadows. Resemblance is the goal; pixel-perfect emulation of Material Design is explicitly NOT required.
+`WISP-QA-UI-003` — The visual style MUST align recognizably with the leading mock-up: minimalist and sharp, with restrained blue, green, and amber accents; consistent typography and iconography; flat surfaces; subtle borders, elevation, and rounding; and clear primary-action hierarchy. Pixel-perfect reproduction is not required, but a stock-widget or engineering-console presentation is not conformant.
+
+`WISP-QA-UI-004` — The header SHOULD remain a single compact row at the reference desktop size. Workspace identity belongs toward the leading edge, session identity remains visually central, and provider/model/status plus compact utilities belong toward the trailing edge.
+
+`WISP-QA-UI-005` — The central workbench MUST use purpose-built native cards for progress, proposed content, forms, approvals, and recoverable errors rather than exposing raw domain or provider structures.
 
 ---
 
@@ -398,9 +414,9 @@ The initial implementation is not required to provide native editing or pixel-pe
 
 `WISP-FR-CTX-002` — The user SHOULD be able to select a directory as a contextual focus point.
 
-`WISP-FR-CTX-003` — Selected resources MUST be visible near the composer before a message is submitted.
+`WISP-FR-CTX-003` — Selected resources MUST be visible as compact chips within or immediately above the composer before a message is submitted. Each chip SHOULD distinguish the file name from its workspace-relative parent path.
 
-`WISP-FR-CTX-004` — The user MUST be able to remove a selected resource before submission.
+`WISP-FR-CTX-004` — The user MUST be able to remove an individual selected resource from its chip before submission and SHOULD be able to clear all selected resources with one explicit action.
 
 `WISP-FR-CTX-005` — Every submitted user message MUST retain a record of the explicit resource context attached to it.
 
@@ -778,6 +794,10 @@ The Activity panel SHOULD include meaningful entries for:
 
 `WISP-FR-ACT-006` — Secret values MUST be redacted from the Activity panel.
 
+`WISP-FR-ACT-008` — Ordinary Activity presentation MUST use semantic labels, status icons, relevant workspace-relative targets, and human-readable timestamps. Debug enum names and raw structured payloads MAY appear only in expandable details.
+
+`WISP-FR-ACT-009` — The Activity panel SHOULD group recent and older entries in a compact timeline while retaining exact chronological ordering and an explicit path to the full log.
+
 ### 18.3 Reasoning boundary
 
 `WISP-FR-ACT-007` — WISP MUST NOT describe hidden provider reasoning as an audited fact.
@@ -944,7 +964,7 @@ WISP MUST handle at least:
 
 ### 23.2 Readability
 
-`WISP-QA-ACC-004` — Text and controls MUST remain readable in light and dark appearances.
+`WISP-QA-ACC-004` — Text and controls MUST remain readable in System, Light, and Dark appearance modes.
 
 `WISP-QA-ACC-005` — Status MUST NOT be communicated through colour alone.
 
@@ -1196,7 +1216,7 @@ A WISP implementation conforms to this functional definition when:
 6. the application remains recognisably a lightweight desktop agent workbench rather than an IDE or unrestricted automation shell;
 7. documented limitations are explicit and do not contradict user-visible claims.
 
-The implementation MAY differ in visual styling, internal technology choices, exact persistence representation, and provider integration details, provided those differences remain consistent with this document and `architecture-guidelines.md`.
+The implementation MAY differ in internal technology choices, exact persistence representation, and provider integration details, provided those differences remain consistent with this document and `architecture-guidelines.md`. Visual implementation may adapt to native-platform constraints, accessibility, and responsive widths, but MUST remain recognizably aligned with the leading UI mock-up's information architecture, hierarchy, component relationships, and interaction placement.
 
 ---
 
