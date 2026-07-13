@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.wisp.wisp</id>
+  <name>WISP</name>
+  <summary>Native workspace-bound AI workbench</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <launchable type="desktop-id">com.wisp.wisp.desktop</launchable>
+  <description><p>WISP mediates selected local workspace resources, provider operations, approvals, and activity through a native desktop interface.</p></description>
+</component>
+

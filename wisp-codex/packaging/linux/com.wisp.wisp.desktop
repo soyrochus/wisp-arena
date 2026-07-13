@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=WISP
+Comment=Native workspace-bound AI workbench
+Exec=wisp-desktop
+Icon=com.wisp.wisp
+Terminal=false
+Categories=Office;Utility;
+StartupWMClass=com.wisp.wisp
+

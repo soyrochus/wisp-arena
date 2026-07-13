@@ -1,0 +1,15 @@
+[advisories]
+# quick-xml 0.39.4 is pulled only by wayland-scanner's build-time proc macro
+# through the frozen eframe 0.35 baseline. It processes vendored Wayland
+# protocol XML during compilation and is absent from the shipped executable's
+# runtime dependency surface. No compatible >=0.41 upgrade exists without
+# changing the frozen principal baseline; re-review when eframe is upgraded.
+ignore = ["RUSTSEC-2026-0194", "RUSTSEC-2026-0195"]
+informational_warnings = ["unmaintained"]
+severity_threshold = "low"
+
+[output]
+deny = ["unsound", "yanked"]
+show_tree = true
+quiet = false
+format = "terminal"

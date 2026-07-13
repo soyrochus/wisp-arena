@@ -1,0 +1,7 @@
+# Non-secret WISP defaults. Credentials are never configured here.
+app_id = "com.wisp.wisp"
+organization = "WISP"
+schema_version = 1
+recent_workspace_limit = 10
+preview_byte_limit = 1048576
+
