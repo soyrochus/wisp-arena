@@ -1,0 +1,29 @@
+[package]
+name = "wisp-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WISP desktop composition root."
+
+[dependencies]
+wisp-domain = { workspace = true }
+wisp-application = { workspace = true }
+wisp-workspace = { workspace = true }
+wisp-persistence = { workspace = true }
+wisp-provider-copilot = { workspace = true }
+wisp-provider-mock = { workspace = true }
+wisp-ui-egui = { workspace = true }
+eframe = { workspace = true }
+egui = { workspace = true }
+crossbeam-channel = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+rfd = { workspace = true }
+serde_json = { workspace = true }
+time = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

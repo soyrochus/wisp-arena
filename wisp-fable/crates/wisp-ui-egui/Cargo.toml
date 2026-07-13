@@ -1,0 +1,19 @@
+[package]
+name = "wisp-ui-egui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WISP egui desktop UI."
+
+[dependencies]
+wisp-domain = { workspace = true }
+wisp-application = { workspace = true }
+egui = { workspace = true }
+crossbeam-channel = { workspace = true }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+pulldown-cmark = { workspace = true }
+image = { workspace = true }
+tracing = { workspace = true }
+time = { workspace = true }

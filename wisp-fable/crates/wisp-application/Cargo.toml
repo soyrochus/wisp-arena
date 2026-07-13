@@ -1,0 +1,29 @@
+[package]
+name = "wisp-application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WISP application core: coordinator, commands/events, provider contracts, brokers."
+
+[dependencies]
+wisp-domain = { workspace = true }
+wisp-workspace = { workspace = true }
+wisp-persistence = { workspace = true }
+async-trait = { workspace = true }
+crossbeam-channel = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+time = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+similar = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+tempfile = { workspace = true }
+wisp-provider-mock = { path = "../wisp-provider-mock" }

@@ -1,0 +1,5 @@
+# Frozen toolchain baseline — tech spec §4 (Rust 1.94.0 or later, pinned).
+# Updates go through an explicit dependency-baseline change.
+[toolchain]
+channel = "1.94.0"
+components = ["clippy", "rustfmt"]

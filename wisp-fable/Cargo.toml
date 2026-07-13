@@ -1,0 +1,83 @@
+[workspace]
+resolver = "3"
+members = [
+    "apps/wisp-desktop",
+    "crates/wisp-domain",
+    "crates/wisp-application",
+    "crates/wisp-workspace",
+    "crates/wisp-persistence",
+    "crates/wisp-provider-copilot",
+    "crates/wisp-provider-mock",
+    "crates/wisp-ui-egui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "Apache-2.0"
+repository = "https://example.invalid/wisp"
+
+[workspace.dependencies]
+wisp-domain = { path = "crates/wisp-domain" }
+wisp-application = { path = "crates/wisp-application" }
+wisp-workspace = { path = "crates/wisp-workspace" }
+wisp-persistence = { path = "crates/wisp-persistence" }
+wisp-provider-copilot = { path = "crates/wisp-provider-copilot" }
+wisp-provider-mock = { path = "crates/wisp-provider-mock" }
+wisp-ui-egui = { path = "crates/wisp-ui-egui" }
+
+# Frozen UI / provider baseline (tech spec §4)
+eframe = "=0.35.0"
+egui = "=0.35.0"
+github-copilot-sdk = { version = "=1.0.6", features = ["derive", "bundled-cli"] }
+
+# Async runtime
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "sync",
+    "fs",
+    "time",
+    "process",
+] }
+async-trait = "0.1"
+futures = "0.3"
+crossbeam-channel = "0.5"
+
+# Serialisation
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = { version = "1", features = ["derive"] }
+
+# Errors and observability
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+
+# Core utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+time = { version = "0.3", features = [
+    "serde",
+    "formatting",
+    "parsing",
+    "macros",
+] }
+sha2 = "0.10"
+hex = "0.4"
+directories = "6"
+similar = "2"
+
+# Desktop integration
+rfd = "0.15"
+notify = "8"
+image = "0.25"
+pulldown-cmark = "0.13"
+
+# Test support
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
